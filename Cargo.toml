@@ -3,6 +3,7 @@ name = "recomp-tools"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-2.0-or-later"
-description = "Small offline diagnostics for recompilation: PE reader, x86-32 disassembler, callers and vtables"
+description = "Small diagnostics for recompilation: PE reader, x86-32 disassembler, callers, vtables and PNG pixel counts"
 
 [dependencies]
+png = "0.17"

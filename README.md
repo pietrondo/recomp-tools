@@ -1,8 +1,7 @@
 # recomp-tools
 
-Small, dependency-free diagnostics for recompilation work. The crate uses
-only the Rust standard library, so it builds offline and has no external
-crate to download.
+Small diagnostics for recompilation work. The PE and x86 tools use only
+the Rust standard library; the PNG tool uses the `png` crate.
 
 ## Tools
 
@@ -57,14 +56,30 @@ Example:
 cargo run --offline --bin vtable -- program.exe 0x10002044
 ```
 
+### pngstat
+
+```
+cargo run --offline --bin pngstat -- <file.png>
+```
+
+Reads a PNG image and prints the total number of pixels, how many are not
+black (count and percentage of the total) and how many distinct RGB colours
+it contains.
+
+Example:
+
+```
+cargo run --offline --bin pngstat -- screenshot.png
+```
+
 ## Tests
 
 ```
 cargo test --offline
 ```
 
-The tests build small synthetic PE files in the temporary directory; they
-do not need a real binary.
+The tests build small synthetic PE files and a small PNG in the temporary
+directory; they do not need a real binary or image.
 
 ## Scope
 
@@ -74,11 +89,8 @@ do not need a real binary.
   stack, string and branch instructions, and the common two-byte integer
   forms. x87 instructions are stepped over by length only, and SSE is not
   decoded. Unknown bytes are shown as `db` and skipped one at a time.
-- A screenshot colour counter is not included: reading a PNG needs zlib
-  (DEFLATE) decompression, which the standard library does not provide,
-  and an external crate would break the offline, zero-dependency build.
-  It can be added later behind the same crate if that trade-off is
-  accepted.
+- `pngstat` expands palettes and low-bit-depth images and strips 16-bit
+  samples to 8 bits; colours are counted as RGB, ignoring alpha.
 
 ## License
 
